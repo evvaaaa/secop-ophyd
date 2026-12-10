@@ -99,6 +99,23 @@ The :class:`~secop_ophyd.devices.node.SECoPNodeDevice` constructor accepts the f
         logdir='/var/log/secop'
     )
 
+SECoP Message Size
+~~~~~~~~~~~~~~~~~~
+
+The client accepts SECoP messages up to 16 MiB by default, excluding the
+terminating newline. To change the limit for all clients, set it before
+connecting devices:
+
+.. code-block:: python
+
+    from secop_ophyd.AsyncFrappyClient import AsyncSecopClient
+
+    AsyncSecopClient.max_message_size = 32 * 1024 * 1024  # 32 MiB
+
+The setting is applied when a connection is opened, including on reconnect;
+changing it does not resize an existing connection. Larger limits allow larger
+messages but can increase memory use.
+
 Logging Configuration
 ~~~~~~~~~~~~~~~~~~~~~
 
